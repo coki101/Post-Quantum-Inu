@@ -1,10 +1,8 @@
 {
-  "mode": "live",
-  "reviewStatus": "procedural artwork — not visually approved",
+  "mode": "performance",
   "hero": {
-    "desktop": "/art/hero.webp",
-    "mobile": "/art/hero-mobile.webp",
-    "desktopVideo": null,
-    "mobileVideo": null
+    "desktop": "/art/cinematic/laboratory.webp",
+    "mobile": "/art/cinematic/laboratory-mobile.webp",
+    "character": "/art/cinematic/pq-001.webp"
   }
 }

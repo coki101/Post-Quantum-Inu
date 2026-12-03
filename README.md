@@ -1,6 +1,6 @@
-# Post Quantum Inu · v0.5.0
+# Post Quantum Inu · v0.6.0
 
-Revisión de la landing responsive (inglés), con mejoras de composición, geometría, pelo procedural y materiales. No es una entrega de producción aprobada.
+La portada combina un laboratorio ilustrado y una figura transparente de PQ-001 con animación en tiempo real. El personaje respira, gira ligeramente la cabeza, mueve las orejas y parpadea mientras el viento ondula la capa. El control de pausa y la preferencia del sistema de reducir movimiento también se aplican al personaje.
 
 ## Instalar y ejecutar (Windows, macOS, Linux)
 

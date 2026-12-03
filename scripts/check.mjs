@@ -1,2 +1,33 @@
+import {access, readFile, readdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+import {normalizeConfig} from '../server/domain.mjs';
 import {validateArtConfig} from '../public/js/art-direction.js';
-import {readdir,readFile,access} from 'node:fs/promises';import {spawnSync} from 'node:child_process';import {normalizeConfig} from '../server/domain.mjs';const root=new URL('../',import.meta.url);async function walk(dir){for(const e of await readdir(dir,{withFileTypes:true})){const u=new URL(e.name+(e.isDirectory()?'/':''),dir);if(e.isDirectory())await walk(u);else if(/\.(m?js)$/.test(e.name)){const p=spawnSync(process.execPath,['--check',decodeURIComponent(u.pathname)],{stdio:'inherit'});if(p.status!==0)throw Error('Syntax check failed: '+u.pathname)}}}for(const d of ['public/','server/','scripts/','tests/'])await walk(new URL(d,root));normalizeConfig(JSON.parse(await readFile(new URL('public/config/token.json',root),'utf8')));for(const n of ['hero','hero-mobile','survivor','experiment','anomaly','evolution','escape','community','community-mobile','hero-uhd'])await access(new URL(`public/art/${n}.webp`,root));const art=validateArtConfig(JSON.parse(await readFile(new URL('public/config/art.json',root),'utf8')));if(!art)throw Error('Invalid art configuration');for(const file of Object.values(art.hero).filter(Boolean))await access(new URL('public'+file,root));console.log('Build validation passed. Static assets ready in public/.');
+
+const root = new URL('../', import.meta.url);
+
+async function checkScripts(directory) {
+  for (const entry of await readdir(directory, {withFileTypes: true})) {
+    const child = new URL(entry.name + (entry.isDirectory() ? '/' : ''), directory);
+    if (entry.isDirectory()) await checkScripts(child);
+    else if (/\.m?js$/.test(entry.name)) {
+      const result = spawnSync(process.execPath, ['--check', fileURLToPath(child)], {stdio: 'inherit'});
+      if (result.status !== 0) throw new Error('Syntax check failed for ' + entry.name);
+    }
+  }
+}
+
+for (const directory of ['public/', 'server/', 'scripts/', 'tests/']) {
+  await checkScripts(new URL(directory, root));
+}
+normalizeConfig(JSON.parse(await readFile(new URL('public/config/token.json', root), 'utf8')));
+const art = validateArtConfig(JSON.parse(await readFile(new URL('public/config/art.json', root), 'utf8')));
+if (!art) throw new Error('Invalid art configuration');
+
+// Validate the poster, responsive sources, favicon and artwork used by the DOM.
+const html = await readFile(new URL('public/index.html', root), 'utf8');
+const images = [...html.matchAll(/(?:src|srcset|href|content)="(\/art\/[^"]+)"/g)].map(match => match[1]);
+for (const path of new Set([...images, ...Object.values(art.hero).filter(Boolean)])) {
+  await access(new URL('public' + path, root));
+}
+console.log('Build validation passed.');

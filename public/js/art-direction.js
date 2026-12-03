@@ -1,18 +1,42 @@
-/* A separately produced 4K scene/film can be integrated without touching the UI.
-   In cinematic mode the WebGL canvas renders transparent particles only; it
-   never paints the placeholder model over the approved artwork. */
-const imagePath=/^\/art\/[a-zA-Z0-9_-]+\.(?:webp|png)$/;
-const videoPath=/^\/art\/[a-zA-Z0-9_-]+\.webm$/;
-export function validateArtConfig(input){
- const h=input?.hero;if(!h||!imagePath.test(h.desktop)||!imagePath.test(h.mobile))return null;
- if(input.mode!=='live'&&input.mode!=='cinematic')return null;
- if((h.desktopVideo&&!videoPath.test(h.desktopVideo))||(h.mobileVideo&&!videoPath.test(h.mobileVideo)))return null;
- return {mode:input.mode,hero:{desktop:h.desktop,mobile:h.mobile,desktopVideo:h.desktopVideo||null,mobileVideo:h.mobileVideo||null}};
+import {animateSurvivor} from './survivor-performance.js';
+
+const imagePath = /^\/art\/(?:cinematic\/)?[a-zA-Z0-9_-]+\.(?:webp|png)$/;
+const videoPath = /^\/art\/(?:cinematic\/)?[a-zA-Z0-9_-]+\.webm$/;
+
+export function validateArtConfig(input) {
+  const h = input?.hero;
+  if (!h || !imagePath.test(h.desktop) || !imagePath.test(h.mobile)) return null;
+  if (!['live', 'cinematic', 'performance'].includes(input.mode)) return null;
+  if (input.mode === 'performance' && !imagePath.test(h.character)) return null;
+  if ([h.desktopVideo, h.mobileVideo].some(path => path && !videoPath.test(path))) return null;
+  return {mode: input.mode, hero: {
+    desktop: h.desktop, mobile: h.mobile, character: h.character,
+    desktopVideo: h.desktopVideo || null, mobileVideo: h.mobileVideo || null
+  }};
 }
-export async function initializeArt(canvas,animate){
- let config=null;try{const r=await fetch('/config/art.json',{signal:AbortSignal.timeout(3500)});if(r.ok)config=validateArtConfig(await r.json());}catch{}
- if(config?.mode!=='cinematic')return animate(canvas,'hero');
- const stage=canvas.parentElement,picture=stage.querySelector('picture'),image=picture.querySelector('img'),source=picture.querySelector('source');
+
+export async function initializeArt(canvas, animate) {
+  const stage = canvas.parentElement;
+  const actor = stage.querySelector('.survivor-actor');
+  let config;
+  try {
+    const response = await fetch('/config/art.json', {signal: AbortSignal.timeout(3500)});
+    if (response.ok) config = validateArtConfig(await response.json());
+  } catch { /* The HTML declares complete defaults, including the character. */ }
+
+  if (actor && (!config || config.mode === 'performance')) {
+    if (config) {
+      stage.querySelector('source').srcset = config.hero.mobile;
+      stage.querySelector('.lab-plate img').src = config.hero.desktop;
+      actor.querySelector('img').src = config.hero.character;
+    }
+    return animateSurvivor(actor);
+  }
+
+  canvas.hidden = false;
+  if (actor) actor.hidden = true;
+  if (config?.mode !== 'cinematic') return animate(canvas, 'hero');
+ const picture=stage.querySelector('.lab-plate'),image=picture.querySelector('img'),source=picture.querySelector('source');
  source.srcset=config.hero.mobile;image.src=config.hero.desktop;
  const small=matchMedia('(max-width:700px)');const reduced=matchMedia('(prefers-reduced-motion: reduce)');let film=null,paused=reduced.matches,fx=null;
  canvas.dataset.renderMode='cinematic';
