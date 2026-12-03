@@ -1,1 +1,6 @@
-v0.2.0: npm run build passed; npm test 6/6 passed. Eight original renders regenerated using Mesa OpenGL. Chromium offline composition tested at 320, 390, 768, 1440, 1920px: no horizontal overflow or missing images. Localhost browser E2E blocked. Hyperrealistic model, final fidelity, and remote CI not approved.
+v0.3.0 — local verification
+npm ci: passed; npm run build: passed; npm test: 7/7 passed.
+Eight independently generated Mesa EGL/OpenGL renders completed; shaders compiled.
+Chromium embedded-document test: 320, 390, 768, 1440, 1920 px, no horizontal overflow or missing images; launch-pending purchase modal and mobile menu verified using prelaunch API fixtures.
+Browser WebGL unavailable and local HTTP navigation blocked by administrator; live WebGL animation/browser E2E and external market/news APIs not verified.
+Visual acceptance: not passed; the avatar remains stylized and pixel-exact parity with the references is not achieved.

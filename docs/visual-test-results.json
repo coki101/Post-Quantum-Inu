@@ -1,0 +1,57 @@
+[
+  {
+    "w": 320,
+    "scroll": 320,
+    "hero": 379,
+    "height": 2167,
+    "canvas": false,
+    "missing": 0,
+    "sectionCount": 7,
+    "errors": [],
+    "buy_modal": true
+  },
+  {
+    "w": 390,
+    "scroll": 390,
+    "hero": 376,
+    "height": 1670,
+    "canvas": false,
+    "missing": 0,
+    "sectionCount": 7,
+    "errors": [],
+    "buy_modal": true
+  },
+  {
+    "w": 768,
+    "scroll": 768,
+    "hero": 410,
+    "height": 1585,
+    "canvas": false,
+    "missing": 0,
+    "sectionCount": 7,
+    "errors": [],
+    "buy_modal": true
+  },
+  {
+    "w": 1440,
+    "scroll": 1440,
+    "hero": 337,
+    "height": 1099,
+    "canvas": false,
+    "missing": 0,
+    "sectionCount": 7,
+    "errors": [],
+    "buy_modal": true
+  },
+  {
+    "w": 1920,
+    "scroll": 1920,
+    "hero": 381,
+    "height": 1212,
+    "canvas": false,
+    "missing": 0,
+    "sectionCount": 7,
+    "errors": [],
+    "buy_modal": true
+  }
+]

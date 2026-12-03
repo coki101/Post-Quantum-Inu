@@ -59,3 +59,5 @@ La historia de PQ-001 es ficticia; el token no se anuncia como protegido frente 
 - Ajustes de composición, densidad y jerarquía de paneles para reproducir los mockups sin recortes.
 - Siete pruebas automatizadas locales, incluida la validación de la nueva geometría.
 - El personaje sigue siendo estilizado: no se considera aprobada la fase de hiperrealismo ni la fidelidad pixel a pixel.
+
+La calibración móvil mantiene la portada con título en tres líneas y paneles de aviso, ficha, radar y terminal en paralelo desde 380 px; por debajo se reordenan para conservar la legibilidad. Las cuatro tarjetas de evolución permiten desplazamiento táctil. Ver `docs/visual-test-results.json`: comprobación en Chromium de documento embebido con recursos locales y respuestas API de pre-lanzamiento, no una prueba del despliegue. WebGL del navegador no estuvo disponible. El motor y shaders sí se probaron mediante exportación y render offline.
