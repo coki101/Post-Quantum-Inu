@@ -1,0 +1,2 @@
+# Artwork provenance
+All artwork in public/art is rendered from the original procedural meshes and shaders in public/js/scene.js by scripts/render-assets.py. No mockup pixels, crops, traced graphics, or downloaded stock images are used. The mockups are visual reference only. Original master PNGs are generated at UHD/4K dimensions; optimized WebP versions are generated for deployment. The current model is stylized, not photorealistic. The final rigged, anatomically realistic mascot is an outstanding acceptance requirement.
