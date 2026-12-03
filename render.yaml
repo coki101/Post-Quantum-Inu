@@ -1,8 +1,13 @@
 services:
   - type: web
     name: post-quantum-inu
-    runtime: docker
+    runtime: node
     plan: free
     region: frankfurt
-    dockerfilePath: ./Dockerfile
+    buildCommand: npm ci && npm run build && npm test
+    startCommand: npm start
     healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0

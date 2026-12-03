@@ -1,31 +1,16 @@
-name: Build and verify original artwork
-on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - 'public/art/*.webp'
-  workflow_dispatch:
+name: Validate
+on: [push, pull_request]
 permissions:
-  contents: write
+  contents: read
 jobs:
-  verify:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: sudo apt-get update && sudo apt-get install -y python3-pil python3-numpy libegl1 libgl1 libgl1-mesa-dri
+          cache: npm
       - run: npm ci
-      - run: /usr/bin/python3 scripts/render-assets.py
-      - run: npm run build && npm test
-      - name: Save reproducible web renders
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/art/*.webp
-          if ! git diff --cached --quiet; then
-            git commit -m "Build original WebP artwork"
-            git push origin HEAD:main
-          fi
+      - run: npm run build
+      - run: npm test

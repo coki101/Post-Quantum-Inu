@@ -1,36 +1,53 @@
-# Post Quantum Inu · visual development preview
+# Post Quantum Inu · v0.2.0
 
-Responsive English landing page for the fictional PQ-001 character and $PQINU on Solana. **Not final visual acceptance.** The original local v0.1.0 ZIP is the baseline; the source has been transferred to GitHub and the new procedural material and layout work is included. WebP images are reproducible from the scene source, not copied from the approved mockups.
+Revisión de la landing responsive (inglés), con mejoras de composición, geometría, pelo procedural y materiales. No es una entrega de producción aprobada.
 
-## Run locally
-Node 22 or later. Once public/art contains the generated WebP files:
+## Instalar y ejecutar (Windows, macOS, Linux)
+
+Requisitos: Node.js 22+ y npm. No requiere dependencias npm externas.
+
 ```bash
 npm ci
 npm run build
 npm test
 npm start
 ```
-Open http://localhost:3000. Use npm run dev for server watch mode. If the generated images are missing, build the Docker image (which renders all art and tests the app) or install Python 3, Pillow, NumPy and Mesa EGL/OpenGL on Linux and run npm run art. The separate local ZIP supplied earlier already includes image files.
+
+Abrir `http://localhost:3000`. Desarrollo con recarga del servidor: `npm run dev`. Para otro puerto, definir `PORT`.
+
+## Configuración del token
 
 ```bash
-docker build -t pqinu .
-docker run --rm -p 3000:3000 pqinu
+npm run configure:token
 ```
 
-## Configuration
-npm run configure:token edits public/config/token.json. Keep launched false until the verified mint exists. All buy buttons use the same official CA. Environment overrides: TOKEN_CA, TOKEN_TICKER, TOKEN_LAUNCHED, SOCIAL_X, SOCIAL_TELEGRAM, SOCIAL_DISCORD. No private keys are required. The mint validation checks Base58 length, not whether an SPL mint exists.
+El script modifica `public/config/token.json`. Deja la CA vacía y `launched: false` hasta que exista el contrato real. La validación comprueba que la dirección Base58 decodifica a 32 bytes; no verifica por sí sola que la cuenta sea un mint SPL real. Tras el lanzamiento verifica el mint en un explorador de Solana. Todos los botones de compra y el terminal usan esta misma dirección. Se pueden usar `TOKEN_CA`, `TOKEN_TICKER`, `TOKEN_LAUNCHED`, `SOCIAL_X`, `SOCIAL_TELEGRAM`, `SOCIAL_DISCORD` en Render. No pongas claves privadas en el proyecto. El archivo `.env.example` es documentación, no se carga automáticamente; para cargar un archivo `.env`, ejecutar `node --env-file=.env server/index.mjs`.
 
-## Architecture
-- public/index.html: all landing sections and accessible controls.
-- public/css/site.css: responsive desktop dashboard composition, mobile chapter carousel, holographic panels.
-- public/js/scene.js: animated original WebGL meshes, improved fur geometry, surface shaders and camera framing.
-- public/js/main.js: token, menu, chapter dialogs, purchase links, market and news controls.
-- server/: Node HTTP API, exact-mint validation, caching and safe external data.
-- scripts/: render originals and optimized WebP, validate and configure.
-- tests/: domain, geometry and HTTP tests.
-- Dockerfile and render.yaml: reproducible build with Mesa renderer. No remote Render deployment performed.
+## Implementación
 
-The news section uses real RSS feeds when available and a clearly labelled source directory otherwise. DexScreener market metrics remain empty until launch. No claim of actual post-quantum cryptographic resistance is made. The story is fictional.
+- `public/index.html`: todas las secciones de la maqueta, interfaz accesible mediante teclado, modal para capítulos y comunidad.
+- `public/css/site.css`: distribución en paneles, breakpoints, estilos de alto contraste, animaciones y reducción de movimiento.
+- `public/js/scene.js`: modelo tridimensional procedural original con geometría independiente, shader de materiales, reactor, animaciones de cabeza, capa, iluminación y partículas. El canvas reduce resolución, pausa fuera de pantalla y se oculta en pérdida de WebGL.
+- `public/js/main.js`: navegación, portapapeles, configuración, compra, noticias y mercado.
+- `server/domain.mjs`: validación y transformaciones puras; `server/index.mjs`: servidor HTTP, API, caché y cabeceras de seguridad.
+- `scripts/export-scene.mjs`, `scripts/render-assets.py`: reproducen los recursos gráficos originales. El render offline requiere Linux + Mesa EGL/libGL, Python, Pillow y numpy; **no** es necesario para ejecutar la web.
+- `art-source/`: originales PNG (entregados también en un ZIP independiente); `public/art/`: WebP optimizados que usa la página. Logo SVG original.
 
-## Visual acceptance
-No mockup crops; UI is real HTML/CSS/JS. The scene includes original hair geometry, refined ear shapes, improved material shading and responsive character framing. These are incremental improvements, not a photorealistic approved model. Exact mockup equivalence, premium final assets, browser E2E and real external integration checks remain open. Native WebGL is currently used rather than the original proposed Three.js stack. GitHub Actions renders the WebP files and tests before committing the generated art; the Docker build is an independent reproducible path. No production deployment until visual acceptance.
+## Mercado y noticias
+
+`GET /api/token/market` consulta https://api.dexscreener.com/token-pairs/v1/solana/{mint} y elige el par del mint como base con mayor liquidez. No agrega pools ni usa FDV como market cap. Antes del lanzamiento no consulta ni inventa cifras. `GET /api/news` intenta leer RSS de Cloudflare y NIST, filtrando criptografía y computación cuántica. Si falla, la UI muestra un directorio de fuentes, claramente identificado, no noticias inventadas. La compra abre Pump.fun por CA, y el selector permite Jupiter (sujeto a rutas disponibles). La integración de X, holders, gráfico OHLCV y filtros avanzados aún no está implementada.
+
+## Render / GitHub
+
+Repositorio oficial: https://github.com/coki101/Post-Quantum-Inu. Se incluye `render.yaml` y CI para validar antes de futuros despliegues. Los WebP optimizados son independientes de los mockups; los originales 4K no se incluyen en Git y se regeneran mediante `npm run art` en Linux con Mesa EGL, Pillow y NumPy. Validar `render blueprints validate render.yaml` con Render CLI 2.7+ antes de aplicar. Plan propuesto: free, Frankfurt, `npm ci && npm run build && npm test`, arranque `npm start`, health check `/api/health`. No se ha desplegado ningún recurso remoto.
+
+## Estado de aceptación
+
+- Cero recortes de las maquetas: todos los gráficos se construyen desde geometría y materiales originales, y todos los controles son HTML/CSS/JS.
+- Renders originales con dimensiones UHD/4K (incluido un render panorámico 3840×1080 para la portada y uno 3840×2160); no son renders hiperrealistas ni reproducciones exactas del avatar aprobado.
+- Se utiliza WebGL nativo y Node.js sin dependencias en esta primera versión porque no hay acceso al registro npm. React/Vite/Three.js/GSAP/Express del plan inicial aún no están integrados. Se requiere una fase de producción artística profesional para alcanzar la estética premium exacta de las maquetas.
+- Pruebas ejecutadas: sintaxis JS, validación de configuración, assets, pruebas unitarias, escena procedural y HTTP local. Shaders compilados y renders generados con Mesa OpenGL. Chromium ha verificado una composición HTML/CSS estática con los recursos originales incrustados a 320, 390, 768, 1440 y 1920 px, sin desbordamientos ni imágenes ausentes. El acceso a localhost desde el navegador sigue bloqueado, por lo que faltan pruebas E2E de WebGL y controles.
+- Las conexiones externas no pudieron comprobarse extremo a extremo desde este entorno; faltan CA oficial, redes sociales y pruebas reales de datos de mercado.
+- El repositorio exclusivo ya existe. No se ha desplegado en Render.
+
+La historia de PQ-001 es ficticia; el token no se anuncia como protegido frente a ataques cuánticos.

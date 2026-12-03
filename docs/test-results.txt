@@ -1,0 +1,1 @@
+v0.2.0: npm run build passed; npm test 6/6 passed. Eight original renders regenerated using Mesa OpenGL. Chromium offline composition tested at 320, 390, 768, 1440, 1920px: no horizontal overflow or missing images. Localhost browser E2E blocked. Hyperrealistic model, final fidelity, and remote CI not approved.

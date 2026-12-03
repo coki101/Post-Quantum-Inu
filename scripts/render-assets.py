@@ -39,7 +39,7 @@ def render(name,mode,w,h,t,websize):
   for k in ['emission','material','time']:
    if locations[k]>=0:scalar(locations[k],item[k])
   draw(0x0004,0,count)
- finish();a=np.empty((h,w,4),dtype=np.uint8);pixel(0x0D05,1);read(0,0,w,h,0x1908,0x1401,a.ctypes.data);im=Image.fromarray(np.flipud(a)[:,:,:3].copy(),'RGB')
+ finish();a=np.empty((h,w,4),dtype=np.uint8);pixel(0x0D05,1);read(0,0,w,h,0x1908,0x1401,a.ctypes.data);im=Image.fromarray(np.flipud(a)[:,:,:3].copy(),'RGB');
  # Subtle optical bloom from bright pixels; no composited mockup content.
  lum=np.asarray(im).max(axis=2);mask=Image.fromarray(np.clip((lum.astype(np.float32)-150)*2.1,0,255).astype('uint8')).filter(ImageFilter.GaussianBlur(max(2,w/550)));glow=Image.composite(im,Image.new('RGB',im.size),mask).filter(ImageFilter.GaussianBlur(max(2,w/440)));from PIL import ImageChops
  im=ImageChops.screen(im,ImageEnhance.Brightness(glow).enhance(.50));im.save(ROOT/'art-source'/f'{name}.png',compress_level=4);im.thumbnail(websize,Image.Resampling.LANCZOS);im.save(ROOT/'public/art'/f'{name}.webp',quality=88,method=4);current(display,None,None,None);destroy_s(display,surf);print(name,w,h,round(time.time()-start,1),'sec',flush=True)

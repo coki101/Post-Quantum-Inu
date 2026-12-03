@@ -1,2 +1,15 @@
-# Artwork provenance
-All artwork in public/art is rendered from the original procedural meshes and shaders in public/js/scene.js by scripts/render-assets.py. No mockup pixels, crops, traced graphics, or downloaded stock images are used. The mockups are visual reference only. Original master PNGs are generated at UHD/4K dimensions; optimized WebP versions are generated for deployment. The current model is stylized, not photorealistic. The final rigged, anatomically realistic mascot is an outstanding acceptance requirement.
+# Procedencia gráfica
+Todos los renders PNG proceden de `public/js/scene.js` y `scripts/render-assets.py`, sin importar ni recortar los mockups. Arte procedural independiente. No se incluyeron los mockups como recursos del proyecto.
+
+| Archivo | Resolución |
+|---|---|
+| hero.png | 3840 × 1080 (panorámico) |
+| hero-uhd.png | 3840 × 2160 |
+| hero-mobile.png | 2160 × 3840 |
+| survivor.png | 4096 × 4096 |
+| experiment.png | 3840 × 2160 |
+| anomaly.png | 3840 × 2160 |
+| evolution.png | 3840 × 2160 |
+| escape.png | 3840 × 2160 |
+
+Los originales no son hiperrealistas. Son recursos de trabajo de una primera implementación, no arte final aprobado.
