@@ -168,19 +168,39 @@ body.paused .reactor-light{animation-play-state:paused}
 }
 @media(max-width:700px){
  .chain-symbol{display:none}
- /* Give the complete 3:2 actor its own row, with 12px of breathing room
-    on each edge. Text and controls never overlap the animated canvas. */
- .hero{--hero-art-height:min(calc(66.6667vw + 8px),464px);min-height:0;flex-direction:column;align-items:stretch;padding-top:var(--hero-art-height)}
- .hero-art,.hero-mask{height:var(--hero-art-height);bottom:auto}
- .hero-art .survivor-actor{width:min(calc(100% - 24px),660px);left:50%;top:12px;transform:translateX(-50%)}
- .hero-art .lab-plate img{object-position:48% 50%}
- .hero-mask{background:linear-gradient(0deg,#080e1a 0,transparent 12px)}
- .hero-inner{width:100%;margin:0;padding:8px 14px 16px}
+ /* Mobile reference: title at left and the original animated bust at right,
+    sharing one laboratory scene. The full 3:2 surface fits horizontally;
+    the cape can sit behind the copy, as in the mockup. */
+ .hero{min-height:clamp(245px,65vw,455px);flex-direction:row;align-items:flex-start;padding:0}
+ .hero-art,.hero-mask{height:100%;bottom:0}
+ .hero-art .survivor-actor{width:98%;left:1%;top:4px;transform:none}
+ .hero-art .lab-plate img{object-position:50% 40%}
+ .hero-mask{background:linear-gradient(90deg,#030710e8 0%,#030710b0 28%,#03071035 48%,transparent 56%),linear-gradient(0deg,#060a12 0%,#060a12e8 9%,#060a1260 25%,transparent 43%)}
+ .hero-inner{width:100%;margin:0;padding:clamp(10px,3vw,20px) 5.7% 12px}
  .hero-copy{width:100%;max-width:none}
- .hero h1,.hero h2,.hero p{max-width:100%}
- .hero p{margin-bottom:13px}
- .hero .hero-name{gap:4px}.hero .motion{right:7px;top:5px}
+ .hero h1{max-width:52%;--glyph-height:clamp(17px,5.25vw,37px);margin:0 0 5px;gap:2px}
+ .hero h1 .hero-name{flex-direction:column;align-items:flex-start;gap:2px}
+ .hero h2{max-width:49%;font-size:clamp(16px,3.8vw,27px);line-height:1.07}
+ .hero p{max-width:46%;font-size:clamp(11px,2.4vw,16px);line-height:1.25;margin:7px 0 11px;padding-left:8px;border-left-width:2px}
+ .hero .hero-buttons{grid-template-columns:1.2fr 1fr;gap:clamp(7px,3vw,18px)}
+ .hero .hero-buttons .buy,.hero .hero-buttons .outline{min-height:42px}
+ .hero .contract{margin-top:8px;background:linear-gradient(90deg,#0d2133f5,#0b1425ec)}
+ .hero .copy{min-height:36px}
+ .hero .motion{right:5px;top:5px}
  .community-art img{object-position:52% center}
  .scanner:before{inset:-2%}
 }
 @media(prefers-reduced-motion:reduce){.reactor-light{animation:none}}
+
+/* Compact phone dossier, matching the reference's four chapter cards.
+   On the narrowest screens keep the existing two-column readable fallback. */
+@media(min-width:380px) and (max-width:700px){
+ .chapters{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;gap:6px}
+ .chapter-art{height:clamp(39px,9vw,66px)}
+ .chapter-art b{font-size:10px;padding:2px 3px;left:3px;top:3px}
+ .chapter strong,.chapter small{padding-inline:4px;overflow-wrap:anywhere}
+ .chapter strong{font-size:clamp(9px,1.9vw,12px);margin:4px 0 3px;line-height:1.15}
+ .chapter small{font-size:clamp(10px,1.8vw,12px);line-height:1.2}
+ .community .hero-buttons{flex-wrap:nowrap}
+ .community .hero-buttons .buy,.community .hero-buttons .outline{min-width:0;font-size:clamp(10px,2.5vw,15px)}
+}
