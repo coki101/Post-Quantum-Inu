@@ -42,10 +42,10 @@ def render(name,mode,w,h,t,websize):
  finish();a=np.empty((h,w,4),dtype=np.uint8);pixel(0x0D05,1);read(0,0,w,h,0x1908,0x1401,a.ctypes.data);im=Image.fromarray(np.flipud(a)[:,:,:3].copy(),'RGB');
  # Subtle optical bloom from bright pixels; no composited mockup content.
  lum=np.asarray(im).max(axis=2);mask=Image.fromarray(np.clip((lum.astype(np.float32)-150)*2.1,0,255).astype('uint8')).filter(ImageFilter.GaussianBlur(max(2,w/550)));glow=Image.composite(im,Image.new('RGB',im.size),mask).filter(ImageFilter.GaussianBlur(max(2,w/440)));from PIL import ImageChops
- im=ImageChops.screen(im,ImageEnhance.Brightness(glow).enhance(.50));im.save(ROOT/'art-source'/f'{name}.png',compress_level=4);im.thumbnail(websize,Image.Resampling.LANCZOS);im.save(ROOT/'public/art'/f'{name}.webp',quality=88,method=4);current(display,None,None,None);destroy_s(display,surf);print(name,w,h,round(time.time()-start,1),'sec',flush=True)
+ im=ImageChops.screen(im,ImageEnhance.Brightness(glow).enhance(.85));im.save(ROOT/'art-source'/f'{name}.png',compress_level=4);im.thumbnail(websize,Image.Resampling.LANCZOS);im.save(ROOT/'public/art'/f'{name}.webp',quality=88,method=4);current(display,None,None,None);destroy_s(display,surf);print(name,w,h,round(time.time()-start,1),'sec',flush=True)
 
 if __name__=='__main__':
- specs=[('hero','hero',3840,960,1.3,(1920,480)),('hero-uhd','hero',3840,2160,1.3,(1920,1080)),('hero-mobile','hero',3840,3456,1.3,(1000,900)),('survivor','survivor',4096,4096,1,(750,750)),('experiment','experiment',3840,2160,0,(800,450)),('anomaly','anomaly',3840,2160,2.7,(1100,650)),('evolution','evolution',3840,2160,4,(800,450)),('escape','escape',3840,2160,1,(1600,900))]
+ specs=[('hero','hero',3840,768,1.3,(1920,384)),('hero-uhd','hero',3840,2160,1.3,(1920,1080)),('hero-mobile','hero',3840,3456,1.3,(1000,900)),('survivor','survivor',4096,4096,1,(750,750)),('experiment','experiment',3840,2160,0,(800,450)),('anomaly','anomaly',3840,2160,2.7,(1100,650)),('evolution','evolution',3840,2160,4,(800,450)),('escape','escape',3840,2160,1,(1600,900)),('community','community',3840,416,1,(1920,208)),('community-mobile','community',3840,2160,1,(1200,675))]
  if len(sys.argv)>1:specs=[x for x in specs if x[0] in sys.argv[1:]]
  for args in specs:render(*args)
  destroy_c(display,ctx);term(display)

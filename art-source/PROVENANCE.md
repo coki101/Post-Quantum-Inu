@@ -13,3 +13,5 @@ Todos los renders PNG proceden de `public/js/scene.js`, `public/js/survivor-geom
 | escape.png | 3840 × 2160 |
 
 Los originales no son hiperrealistas. Son recursos de trabajo de una primera implementación, no arte final aprobado.
+
+Version 0.4 adds an original community panorama; generated from the same procedural scene source, not the mockups. All web resources are derived from independently rendered originals. The mascot is still stylized.

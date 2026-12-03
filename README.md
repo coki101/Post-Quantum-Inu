@@ -61,3 +61,11 @@ La historia de PQ-001 es ficticia; el token no se anuncia como protegido frente 
 - El personaje sigue siendo estilizado: no se considera aprobada la fase de hiperrealismo ni la fidelidad pixel a pixel.
 
 La calibración móvil mantiene la portada con título en tres líneas y paneles de aviso, ficha, radar y terminal en paralelo desde 380 px; por debajo se reordenan para conservar la legibilidad. Las cuatro tarjetas de evolución permiten desplazamiento táctil. Ver `docs/visual-test-results.json`: comprobación en Chromium de documento embebido con recursos locales y respuestas API de pre-lanzamiento, no una prueba del despliegue. WebGL del navegador no estuvo disponible. El motor y shaders sí se probaron mediante exportación y render offline.
+
+## v0.4.0 — reference refinement
+
+- Recalibrated desktop proportions using the supplied PC reference (header, short hero, warning strip, paired dossier/evolution and market/radar rows, community banner).
+- Kept the mobile three-line title, full contract strip and paired lower panels where readable.
+- New procedural coat, neck ruff, nose detail, metal lighting, color separation and a separate original landscape for community.
+- All images rendered independently from source geometry, including the 3840 × 2160 master and wide/phone variants. No image pixels from the mockups.
+- Artistic limitation: this remains a stylized procedural 3D model, not an approved photorealistic rig. Exact visual fidelity and true photorealism are not claimed.

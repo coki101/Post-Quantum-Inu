@@ -1,57 +1,221 @@
-[
-  {
-    "w": 320,
-    "scroll": 320,
-    "hero": 379,
-    "height": 2167,
-    "canvas": false,
-    "missing": 0,
-    "sectionCount": 7,
-    "errors": [],
-    "buy_modal": true
-  },
-  {
-    "w": 390,
-    "scroll": 390,
-    "hero": 376,
-    "height": 1670,
-    "canvas": false,
-    "missing": 0,
-    "sectionCount": 7,
-    "errors": [],
-    "buy_modal": true
-  },
-  {
-    "w": 768,
-    "scroll": 768,
-    "hero": 410,
-    "height": 1585,
-    "canvas": false,
-    "missing": 0,
-    "sectionCount": 7,
-    "errors": [],
-    "buy_modal": true
-  },
-  {
-    "w": 1440,
-    "scroll": 1440,
-    "hero": 337,
-    "height": 1099,
-    "canvas": false,
-    "missing": 0,
-    "sectionCount": 7,
-    "errors": [],
-    "buy_modal": true
-  },
-  {
-    "w": 1920,
-    "scroll": 1920,
-    "hero": 381,
-    "height": 1212,
-    "canvas": false,
-    "missing": 0,
-    "sectionCount": 7,
-    "errors": [],
-    "buy_modal": true
-  }
-]
+{
+  "method": "Chromium static HTML/CSS and independent WebP renders, live endpoints not exercised in browser due to local navigation restrictions",
+  "results": [
+    {
+      "width": 1648,
+      "scrollWidth": 1648,
+      "pageHeight": 992,
+      "missing": 0,
+      "sections": {
+        ".header": {
+          "y": 0,
+          "height": 45
+        },
+        ".hero": {
+          "y": 45,
+          "height": 302
+        },
+        ".warning": {
+          "y": 347,
+          "height": 122
+        },
+        ".story-split": {
+          "y": 477,
+          "height": 178
+        },
+        ".data-split": {
+          "y": 665,
+          "height": 121
+        },
+        ".community": {
+          "y": 793,
+          "height": 163
+        }
+      },
+      "contractWidth": 524.78125,
+      "chapterScroll": 793,
+      "chapterClient": 793,
+      "longCaOverflow": false
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "pageHeight": 930,
+      "missing": 0,
+      "sections": {
+        ".header": {
+          "y": 0,
+          "height": 45
+        },
+        ".hero": {
+          "y": 45,
+          "height": 277
+        },
+        ".warning": {
+          "y": 322,
+          "height": 112
+        },
+        ".story-split": {
+          "y": 443,
+          "height": 166
+        },
+        ".data-split": {
+          "y": 618,
+          "height": 121
+        },
+        ".community": {
+          "y": 747,
+          "height": 148
+        }
+      },
+      "contractWidth": 458.5625,
+      "chapterScroll": 688,
+      "chapterClient": 688,
+      "longCaOverflow": false
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "pageHeight": 1658,
+      "missing": 0,
+      "sections": {
+        ".header": {
+          "y": 0,
+          "height": 57
+        },
+        ".hero": {
+          "y": 57,
+          "height": 387
+        },
+        ".warning": {
+          "y": 444,
+          "height": 157
+        },
+        ".story-split": {
+          "y": 609,
+          "height": 423
+        },
+        ".data-split": {
+          "y": 1040,
+          "height": 295
+        },
+        ".community": {
+          "y": 1343,
+          "height": 227
+        }
+      },
+      "contractWidth": 362,
+      "chapterScroll": 469,
+      "chapterClient": 348,
+      "longCaOverflow": false
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "pageHeight": 2136,
+      "missing": 0,
+      "sections": {
+        ".header": {
+          "y": 0,
+          "height": 57
+        },
+        ".hero": {
+          "y": 57,
+          "height": 388
+        },
+        ".warning": {
+          "y": 445,
+          "height": 265
+        },
+        ".story-split": {
+          "y": 718,
+          "height": 583
+        },
+        ".data-split": {
+          "y": 1309,
+          "height": 509
+        },
+        ".community": {
+          "y": 1827,
+          "height": 221
+        }
+      },
+      "contractWidth": 292,
+      "chapterScroll": 571,
+      "chapterClient": 278,
+      "longCaOverflow": false
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "pageHeight": 1573,
+      "missing": 0,
+      "sections": {
+        ".header": {
+          "y": 0,
+          "height": 65
+        },
+        ".hero": {
+          "y": 65,
+          "height": 408
+        },
+        ".warning": {
+          "y": 473,
+          "height": 142
+        },
+        ".story-split": {
+          "y": 625,
+          "height": 436
+        },
+        ".data-split": {
+          "y": 1071,
+          "height": 230
+        },
+        ".community": {
+          "y": 1309,
+          "height": 220
+        }
+      },
+      "contractWidth": 400.890625,
+      "chapterScroll": 705,
+      "chapterClient": 705,
+      "longCaOverflow": false
+    },
+    {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "pageHeight": 1085,
+      "missing": 0,
+      "sections": {
+        ".header": {
+          "y": 0,
+          "height": 45
+        },
+        ".hero": {
+          "y": 45,
+          "height": 351
+        },
+        ".warning": {
+          "y": 396,
+          "height": 127
+        },
+        ".story-split": {
+          "y": 532,
+          "height": 193
+        },
+        ".data-split": {
+          "y": 734,
+          "height": 118
+        },
+        ".community": {
+          "y": 859,
+          "height": 190
+        }
+      },
+      "contractWidth": 512.59375,
+      "chapterScroll": 931,
+      "chapterClient": 931,
+      "longCaOverflow": false
+    }
+  ]
+}

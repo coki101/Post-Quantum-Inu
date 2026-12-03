@@ -1,6 +1,7 @@
-v0.3.0 — local verification
-npm ci: passed; npm run build: passed; npm test: 7/7 passed.
-Eight independently generated Mesa EGL/OpenGL renders completed; shaders compiled.
-Chromium embedded-document test: 320, 390, 768, 1440, 1920 px, no horizontal overflow or missing images; launch-pending purchase modal and mobile menu verified using prelaunch API fixtures.
-Browser WebGL unavailable and local HTTP navigation blocked by administrator; live WebGL animation/browser E2E and external market/news APIs not verified.
-Visual acceptance: not passed; the avatar remains stylized and pixel-exact parity with the references is not achieved.
+v0.4.0 — local verification
+npm run build: passed; npm test: 7/7 passed, zero failures.
+Ten original Mesa EGL/OpenGL renders compiled and completed (including distinct mobile and desktop community backgrounds). No pixels from mockups.
+HTTP health endpoint: 200 OK, {"status":"ok"}.
+Chromium embedded-document test: 320, 390, 768, 1440, 1648, 1920 px, no horizontal overflow or missing images; 44-character contract overflow check passed at each width.
+Browser local navigation blocked by administrator; no live browser animation or external market/news E2E verification. Static previews use source directory fixtures.
+Visual acceptance: not passed. The avatar remains stylized; exact visual fidelity is not achieved.
