@@ -1,11 +1,11 @@
 # Procedencia gráfica
-Todos los renders PNG proceden de `public/js/scene.js` y `scripts/render-assets.py`, sin importar ni recortar los mockups. Arte procedural independiente. No se incluyeron los mockups como recursos del proyecto.
+Todos los renders PNG proceden de `public/js/scene.js`, `public/js/survivor-geometry.js` y `scripts/render-assets.py`, sin importar ni recortar los mockups. Arte procedural independiente. No se incluyeron los mockups como recursos del proyecto.
 
 | Archivo | Resolución |
 |---|---|
-| hero.png | 3840 × 1080 (panorámico) |
+| hero.png | 3840 × 960 (panorámico) |
 | hero-uhd.png | 3840 × 2160 |
-| hero-mobile.png | 2160 × 3840 |
+| hero-mobile.png | 3840 × 3456 |
 | survivor.png | 4096 × 4096 |
 | experiment.png | 3840 × 2160 |
 | anomaly.png | 3840 × 2160 |

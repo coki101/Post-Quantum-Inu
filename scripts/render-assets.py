@@ -45,7 +45,7 @@ def render(name,mode,w,h,t,websize):
  im=ImageChops.screen(im,ImageEnhance.Brightness(glow).enhance(.50));im.save(ROOT/'art-source'/f'{name}.png',compress_level=4);im.thumbnail(websize,Image.Resampling.LANCZOS);im.save(ROOT/'public/art'/f'{name}.webp',quality=88,method=4);current(display,None,None,None);destroy_s(display,surf);print(name,w,h,round(time.time()-start,1),'sec',flush=True)
 
 if __name__=='__main__':
- specs=[('hero','hero',3840,1080,1.3,(1920,1080)),('hero-uhd','hero',3840,2160,1.3,(1920,1080)),('hero-mobile','hero',2160,3840,1.3,(900,1600)),('survivor','survivor',4096,4096,1,(750,750)),('experiment','experiment',3840,2160,0,(800,450)),('anomaly','anomaly',3840,2160,2.7,(1100,650)),('evolution','evolution',3840,2160,4,(800,450)),('escape','escape',3840,2160,1,(1600,900))]
+ specs=[('hero','hero',3840,960,1.3,(1920,480)),('hero-uhd','hero',3840,2160,1.3,(1920,1080)),('hero-mobile','hero',3840,3456,1.3,(1000,900)),('survivor','survivor',4096,4096,1,(750,750)),('experiment','experiment',3840,2160,0,(800,450)),('anomaly','anomaly',3840,2160,2.7,(1100,650)),('evolution','evolution',3840,2160,4,(800,450)),('escape','escape',3840,2160,1,(1600,900))]
  if len(sys.argv)>1:specs=[x for x in specs if x[0] in sys.argv[1:]]
  for args in specs:render(*args)
  destroy_c(display,ctx);term(display)

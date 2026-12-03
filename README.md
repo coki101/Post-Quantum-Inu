@@ -1,4 +1,4 @@
-# Post Quantum Inu · v0.2.0
+# Post Quantum Inu · v0.3.0
 
 Revisión de la landing responsive (inglés), con mejoras de composición, geometría, pelo procedural y materiales. No es una entrega de producción aprobada.
 
@@ -44,10 +44,18 @@ Repositorio oficial: https://github.com/coki101/Post-Quantum-Inu. Se incluye `re
 ## Estado de aceptación
 
 - Cero recortes de las maquetas: todos los gráficos se construyen desde geometría y materiales originales, y todos los controles son HTML/CSS/JS.
-- Renders originales con dimensiones UHD/4K (incluido un render panorámico 3840×1080 para la portada y uno 3840×2160); no son renders hiperrealistas ni reproducciones exactas del avatar aprobado.
+- Renders originales con dimensiones UHD/4K (incluido un render panorámico 3840×960 para la portada y uno 3840×2160); no son renders hiperrealistas ni reproducciones exactas del avatar aprobado.
 - Se utiliza WebGL nativo y Node.js sin dependencias en esta primera versión porque no hay acceso al registro npm. React/Vite/Three.js/GSAP/Express del plan inicial aún no están integrados. Se requiere una fase de producción artística profesional para alcanzar la estética premium exacta de las maquetas.
 - Pruebas ejecutadas: sintaxis JS, validación de configuración, assets, pruebas unitarias, escena procedural y HTTP local. Shaders compilados y renders generados con Mesa OpenGL. Chromium ha verificado una composición HTML/CSS estática con los recursos originales incrustados a 320, 390, 768, 1440 y 1920 px, sin desbordamientos ni imágenes ausentes. El acceso a localhost desde el navegador sigue bloqueado, por lo que faltan pruebas E2E de WebGL y controles.
 - Las conexiones externas no pudieron comprobarse extremo a extremo desde este entorno; faltan CA oficial, redes sociales y pruebas reales de datos de mercado.
 - El repositorio exclusivo ya existe. No se ha desplegado en Render.
 
 La historia de PQ-001 es ficticia; el token no se anuncia como protegido frente a ataques cuánticos.
+
+## Cambios de v0.3.0
+
+- Nueva geometría anatómica continua en `public/js/survivor-geometry.js`, pelo original sobre la superficie, biseles, orejas suavizadas y materiales revisados.
+- Cámara de perspectiva en portada con encuadres específicos para escritorio y móvil; fondos, reactor, escáner, armadura y capa animados.
+- Ajustes de composición, densidad y jerarquía de paneles para reproducir los mockups sin recortes.
+- Siete pruebas automatizadas locales, incluida la validación de la nueva geometría.
+- El personaje sigue siendo estilizado: no se considera aprobada la fase de hiperrealismo ni la fidelidad pixel a pixel.
