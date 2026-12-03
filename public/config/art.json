@@ -1,0 +1,10 @@
+{
+  "mode": "live",
+  "reviewStatus": "procedural artwork — not visually approved",
+  "hero": {
+    "desktop": "/art/hero.webp",
+    "mobile": "/art/hero-mobile.webp",
+    "desktopVideo": null,
+    "mobileVideo": null
+  }
+}

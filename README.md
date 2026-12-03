@@ -1,4 +1,4 @@
-# Post Quantum Inu · v0.3.0
+# Post Quantum Inu · v0.5.0
 
 Revisión de la landing responsive (inglés), con mejoras de composición, geometría, pelo procedural y materiales. No es una entrega de producción aprobada.
 
@@ -39,7 +39,7 @@ El script modifica `public/config/token.json`. Deja la CA vacía y `launched: fa
 
 ## Render / GitHub
 
-Repositorio oficial: https://github.com/coki101/Post-Quantum-Inu. Se incluye `render.yaml` y CI para validar antes de futuros despliegues. Los WebP optimizados son independientes de los mockups; los originales 4K no se incluyen en Git y se regeneran mediante `npm run art` en Linux con Mesa EGL, Pillow y NumPy. Validar `render blueprints validate render.yaml` con Render CLI 2.7+ antes de aplicar. Plan propuesto: free, Frankfurt, `npm ci && npm run build && npm test`, arranque `npm start`, health check `/api/health`. No se ha desplegado ningún recurso remoto.
+Repositorio oficial: https://github.com/coki101/Post-Quantum-Inu. Se incluye `render.yaml` y CI para validar antes de futuros despliegues. Los WebP optimizados son independientes de los mockups; los originales 4K no se incluyen en Git y se regeneran mediante `npm run art` en Linux con Mesa EGL, Pillow y NumPy. Validar `render blueprints validate render.yaml` con Render CLI 2.7+ antes de aplicar. Plan propuesto: free, Frankfurt, `npm ci && npm run build && npm test`, arranque `npm start`, health check `/api/health`. Servicio desplegado en Render (Frankfurt, plan Free): https://post-quantum-inu.onrender.com.
 
 ## Estado de aceptación
 
@@ -48,7 +48,7 @@ Repositorio oficial: https://github.com/coki101/Post-Quantum-Inu. Se incluye `re
 - Se utiliza WebGL nativo y Node.js sin dependencias en esta primera versión porque no hay acceso al registro npm. React/Vite/Three.js/GSAP/Express del plan inicial aún no están integrados. Se requiere una fase de producción artística profesional para alcanzar la estética premium exacta de las maquetas.
 - Pruebas ejecutadas: sintaxis JS, validación de configuración, assets, pruebas unitarias, escena procedural y HTTP local. Shaders compilados y renders generados con Mesa OpenGL. Chromium ha verificado una composición HTML/CSS estática con los recursos originales incrustados a 320, 390, 768, 1440 y 1920 px, sin desbordamientos ni imágenes ausentes. El acceso a localhost desde el navegador sigue bloqueado, por lo que faltan pruebas E2E de WebGL y controles.
 - Las conexiones externas no pudieron comprobarse extremo a extremo desde este entorno; faltan CA oficial, redes sociales y pruebas reales de datos de mercado.
-- El repositorio exclusivo ya existe. No se ha desplegado en Render.
+- El repositorio está conectado a Render y la rama main tiene auto-deploy.
 
 La historia de PQ-001 es ficticia; el token no se anuncia como protegido frente a ataques cuánticos.
 
@@ -69,3 +69,13 @@ La calibración móvil mantiene la portada con título en tres líneas y paneles
 - New procedural coat, neck ruff, nose detail, metal lighting, color separation and a separate original landscape for community.
 - All images rendered independently from source geometry, including the 3840 × 2160 master and wide/phone variants. No image pixels from the mockups.
 - Artistic limitation: this remains a stylized procedural 3D model, not an approved photorealistic rig. Exact visual fidelity and true photorealism are not claimed.
+
+## v0.5.0 — correction after visual rejection
+
+- Custom SVG lettering authored as paths (not copied from the mockup), with accessible HTML text retained.
+- Dedicated responsive reference stylesheet; desktop header/hero and panel proportions are relative to viewport width.
+- Original source-art thumbnails in the news cards; actual news and prelaunch values remain real.
+- GPU optical pass with selective bloom, vignette and fallback; existing 3D animation rig retained.
+- `public/config/art.json` + `public/js/art-direction.js` separate the image/video layer from the WebGL particle overlay. In cinematic mode an independently produced approved film or plate cannot be covered by the procedural avatar.
+- Current art remains explicitly unapproved: mode `live` retains the previous procedural character. No new photorealistic assets were produced, no mockup pixels were used. This is a technical and layout correction, not an accepted visual delivery.
+- Production artwork requirements and integration instructions: `docs/cinematic-art.md`.
