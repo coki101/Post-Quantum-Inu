@@ -160,14 +160,25 @@ body.paused .reactor-light{animation-play-state:paused}
  .community{min-height:clamp(150px,9.95vw,232px)}.community h2{--glyph-height:clamp(19px,1.42vw,30px)}
 }
 @media(min-width:701px) and (max-width:1000px){
- .hero-art .survivor-actor{width:68%;left:36%;top:1%}
+ /* Keep the animated 3:2 surface entirely inside the right-hand column. */
+ .hero-art .survivor-actor{width:52%;left:47%;top:50%;transform:translateY(-50%)}
+ .hero-copy{width:48%}
+ .hero-mask{background:linear-gradient(90deg,#030710ed 0,#030710c7 25%,#03071030 46%,transparent 52%)}
  .chain-symbol{display:none}
 }
 @media(max-width:700px){
  .chain-symbol{display:none}
- .hero-art .survivor-actor{width:clamp(295px,89vw,535px);left:25%;top:1.5%}
+ /* Give the complete 3:2 actor its own row, with 12px of breathing room
+    on each edge. Text and controls never overlap the animated canvas. */
+ .hero{--hero-art-height:min(calc(66.6667vw + 8px),464px);min-height:0;flex-direction:column;align-items:stretch;padding-top:var(--hero-art-height)}
+ .hero-art,.hero-mask{height:var(--hero-art-height);bottom:auto}
+ .hero-art .survivor-actor{width:min(calc(100% - 24px),660px);left:50%;top:12px;transform:translateX(-50%)}
  .hero-art .lab-plate img{object-position:48% 50%}
- .hero-mask{background:linear-gradient(90deg,#02050ad9,transparent 65%),linear-gradient(0deg,#060a12 0,#060a12c2 17%,transparent 44%)}
+ .hero-mask{background:linear-gradient(0deg,#080e1a 0,transparent 12px)}
+ .hero-inner{width:100%;margin:0;padding:8px 14px 16px}
+ .hero-copy{width:100%;max-width:none}
+ .hero h1,.hero h2,.hero p{max-width:100%}
+ .hero p{margin-bottom:13px}
  .hero .hero-name{gap:4px}.hero .motion{right:7px;top:5px}
  .community-art img{object-position:52% center}
  .scanner:before{inset:-2%}
