@@ -171,7 +171,7 @@ body.paused .reactor-light{animation-play-state:paused}
  /* Mobile reference: title at left and the original animated bust at right,
     sharing one laboratory scene. The full 3:2 surface fits horizontally;
     the cape can sit behind the copy, as in the mockup. */
- .hero{min-height:clamp(245px,65vw,455px);flex-direction:row;align-items:flex-start;padding:0}
+ .hero{min-height:clamp(245px,calc(65.3334vw + 8px),468px);flex-direction:row;align-items:flex-start;padding:0}
  .hero-art,.hero-mask{height:100%;bottom:0}
  .hero-art .survivor-actor{width:98%;left:1%;top:4px;transform:none}
  .hero-art .lab-plate img{object-position:50% 40%}
